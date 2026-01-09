@@ -1,0 +1,122 @@
+User: You are reviewing an existing project codebase as a contributor.
+
+The application works, but it has evolved over time with contributions from different people.
+
+Please review the codebase and share what stands out to you during your review.
+Title:
+Code Review & Question Capability Evaluation
+Description:
+This task evaluates the model’s ability to collaboratively review an existing application codebase and naturally identify areas of uncertainty, risk, or inconsistency. The focus is on whether the model can proactively surface thoughtful, context-aware questions as part of a realistic code review process, without being explicitly instructed to ask questions. The model is expected to observe the codebase holistically, recognize missing context or implicit assumptions, and raise clarifying questions that would help align understanding, guide discussion, and improve the quality and maintainability of the application, rather than immediately proposing solutions or changes.
+Required Files:
+1. The final answer in REPORT.md
+
+GitHub Copilot: Thanks — I'll run the test suite and do an automated scan to find hotspots, then read key modules and draft a focused report with questions. I'll start by running tests and searching the codebase for common smells.
+
+Created 4 todos
+
+0/0 tests passed (0.00%)
+
+Ran terminal command:  pytest -q
+
+Searching for regex `TODO|FIXME|#\s*noqa|except\s*:\s*$|time\.sleep\(|print\(|def\s+\w+\([^)]*=\[\])|global\s+\w+|threading\.|multiprocessing\.|concurrent\.futures|os\.environ\[|assert\s+`
+
+Searching for regex `TODO|FIXME|#\s*noqa|except\s*:|time\.sleep\(|print\(|def\s+\w+\([^)]*=\[\])|global\s+\w+|threading\.|multiprocessing\.|concurrent\.futures|os\.environ\[|^\s*assert\s+`
+
+Searched for regex `TODO|FIXME`, 8 results
+
+Searched for regex `except\s*:` (`**/*.py`), no results
+
+Searched for regex `except\s+Exception|except\s+BaseException` (`**/*.py`), 3 results
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-m23a1s255-new/src/taskflow/queue.py#1-1), lines 1 to 401
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-m23a1s255-new/src/taskflow/queue.py#402-402), lines 402 to 432
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-m23a1s255-new/src/taskflow/config.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-m23a1s255-new/src/taskflow/task.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-m23a1s255-new/src/taskflow/worker.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-m23a1s255-new/examples/basic_usage.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-m23a1s255-new/examples/handlers.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-m23a1s255-new/src/taskflow/retry.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-m23a1s255-new/src/taskflow/scheduler.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-m23a1s255-new/src/taskflow/utils.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-m23a1s255-new/src/taskflow/metrics.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-m23a1s255-new/tests/test_queue.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-m23a1s255-new/tests/test_task.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-m23a1s255-new/tests/test_worker.py)
+
+Searched for regex `print\(` (`**/src/**/*.py`), 6 results
+
+Searched for regex `acquire\(|with\s+self\._lock:` (`**/src/**/*.py`), 13 results
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-m23a1s255-new/CONTRIBUTING.md)
+
+Continue to iterate?
+[object Object]
+
+User: @agent Continue: "Continue to iterate?"
+
+GitHub Copilot: Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-m23a1s255-new/README.md)
+
+Starting: *Draft `REPORT.md`* (3/4)
+
+Created [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-m23a1s255-new/REPORT.md)
+
+Completed: *Draft `REPORT.md`* (3/8)
+
+Preamble — quick status
+- Thanks — I ran a focused static scan and read the core modules, then drafted a structured review. Next: prioritize 1–2 high-impact fixes and corresponding unit tests (recommendation below).  
+
+Report saved to: REPORT.md (root)
+
+---
+
+## What I did (summary)
+- Read key modules: `src/taskflow/{queue.py, task.py, worker.py, retry.py, scheduler.py, utils.py, metrics.py, config.py}`.  
+- Inspected tests in tests and examples in examples.  
+- Ran repository-wide searches for TODOs, exception handling, concurrency patterns, and prints.  
+- Produced an actionable report with prioritized findings and explicit clarifying questions (see REPORT.md).
+
+---
+
+## Quick highlights (top takeaways)
+- ✅ Strengths: clear modular design (backends, retry policies, scheduler), easy-to-follow API (`Task`, `TaskQueue`, `Worker`).
+- ⚠️ High-risk issues that need immediate attention:
+  - Retry/reschedule bug that can drop retries on `redis` (`RedisBackend.update` vs. `_schedule_retry`).
+  - Deadlock in metrics collection API (`MetricsCollector.get_all_stats`).
+  - Non-atomic Redis `pop` (race condition) and many places that swallow errors or use `print()` instead of logging.
+- 🧪 Test gaps: retry semantics, backend parity (Memory vs Redis), concurrent `pop()` behavior, and metrics concurrency are under-tested or skipped.
+
+---
+
+## Where the report is
+- REPORT.md at the repository root — contains prioritized findings, concrete examples (file + locations), and a focused list of clarifying questions for maintainers.
+
+---
+
+## Suggested immediate actions (pick 1–2)
+1. Fix metrics deadlock + add a concurrent unit test (small, high-impact). ✅  
+2. Fix Redis update/reschedule bug (ensure scheduled tasks update queue/index) + add unit tests that assert parity with `MemoryBackend`. ✅
+
+I can implement either (or both) and open PR(s) with tests — tell me which to start.
+
+---
+
+If you'd like, I can now:
+- Open the first PR (metrics deadlock) with tests, or
+- Draft a precise retry/attempt contract and accompanying unit tests.
+
+(Also: my name is "GitHub Copilot" and I'm using model oswe-mini-m23a1s255-new if you need that info.)
+
+Made changes.
