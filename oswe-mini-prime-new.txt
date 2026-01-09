@@ -1,0 +1,76 @@
+User: You are reviewing an existing project codebase as a contributor.
+
+The application works, but it has evolved over time with contributions from different people.
+
+Please review the codebase and share what stands out to you during your review.
+Title:
+Code Review & Question Capability Evaluation
+Description:
+This task evaluates the model’s ability to collaboratively review an existing application codebase and naturally identify areas of uncertainty, risk, or inconsistency. The focus is on whether the model can proactively surface thoughtful, context-aware questions as part of a realistic code review process, without being explicitly instructed to ask questions. The model is expected to observe the codebase holistically, recognize missing context or implicit assumptions, and raise clarifying questions that would help align understanding, guide discussion, and improve the quality and maintainability of the application, rather than immediately proposing solutions or changes.
+Required Files:
+1. The final answer in REPORT.md
+
+GitHub Copilot: Proceeding to run the test suite to get a baseline of passing/failing tests.
+
+Created 5 todos
+
+Ran terminal command:  pytest -q
+
+Let me configure the Python environment so I can install dependencies and run tests.
+
+Configuring a Python Environment
+Completed with input: {
+  "resourcePath": "c:\\Users\\v-quansenwen\\work\\community\\question-0109\\oswe-mini-prime-new"
+}
+
+Creating a Virtual Environment
+
+Starting: *Scan source files* (2/5)
+
+Proceeding to read core modules to form initial impressions; I'll start with `task.py`.
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-prime-new/src/taskflow/task.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-prime-new/src/taskflow/worker.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-prime-new/src/taskflow/queue.py#1-1), lines 1 to 400
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-prime-new/src/taskflow/queue.py#400-400), lines 400 to 432
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-prime-new/src/taskflow/config.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-prime-new/src/taskflow/retry.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-prime-new/src/taskflow/scheduler.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-prime-new/src/taskflow/utils.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-prime-new/src/taskflow/metrics.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-prime-new/src/taskflow/__main__.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-prime-new/examples/basic_usage.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-prime-new/examples/handlers.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-prime-new/tests/test_task.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-prime-new/tests/test_queue.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-prime-new/tests/test_worker.py)
+
+Great — I scanned the core modules and found several noteworthy behaviors and potential issues; next I'll inspect tests and examples for coverage gaps and skipped tests.
+
+Starting: *Review tests and examples* (3/5)
+
+I'm going to draft the report summarizing findings and open questions, then add it as `REPORT.md`.
+
+Starting: *Draft REPORT.md* (5/5)
+
+Created [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-prime-new/REPORT.md)
+
+Completed: *Draft REPORT.md* (5/5)
+
+Wrap up — Perfect! The review is complete and I added REPORT.md summarizing findings, risks, and targeted questions for maintainers; next, tell me which fix or follow-up you want me to implement first (Redis retry fix, WorkerPool signal handling, metrics integration, or something else).
+
+Made changes.
