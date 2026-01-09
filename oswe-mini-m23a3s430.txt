@@ -1,0 +1,45 @@
+User: You are reviewing an existing project codebase as a contributor.
+
+The application works, but it has evolved over time with contributions from different people.
+
+Please review the codebase and share what stands out to you during your review.
+Title:
+Code Review & Question Capability Evaluation
+Description:
+This task evaluates the model’s ability to collaboratively review an existing application codebase and naturally identify areas of uncertainty, risk, or inconsistency. The focus is on whether the model can proactively surface thoughtful, context-aware questions as part of a realistic code review process, without being explicitly instructed to ask questions. The model is expected to observe the codebase holistically, recognize missing context or implicit assumptions, and raise clarifying questions that would help align understanding, guide discussion, and improve the quality and maintainability of the application, rather than immediately proposing solutions or changes.
+Required Files:
+1. The final answer in REPORT.md
+
+GitHub Copilot: I'll scan the repository to find the main modules, tests, and docs so I can form a concise review and questions.
+
+Searched for files matching `**/*.py`, 19 matches
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-m23a3s430/src/taskflow/task.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-m23a3s430/src/taskflow/queue.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-m23a3s430/src/taskflow/worker.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-m23a3s430/src/taskflow/config.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-m23a3s430/src/taskflow/retry.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-m23a3s430/src/taskflow/scheduler.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-m23a3s430/src/taskflow/utils.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-m23a3s430/src/taskflow/metrics.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-m23a3s430/tests/test_task.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-m23a3s430/tests/test_queue.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-m23a3s430/tests/test_worker.py)
+
+I'll add the review as REPORT.md in the repository.
+
+Created [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/oswe-mini-m23a3s430/REPORT.md)
+
+Perfect — I reviewed the codebase, documented findings, and added a concise report with questions and risks as REPORT.md. Next step: open the report or iterate on any point you want expanded.
+
+Made changes.
