@@ -1,0 +1,73 @@
+User: You are reviewing an existing project codebase as a contributor.
+
+The application works, but it has evolved over time with contributions from different people.
+
+Please review the codebase and share what stands out to you during your review.
+Title:
+Code Review & Question Capability Evaluation
+Description:
+This task evaluates the model’s ability to collaboratively review an existing application codebase and naturally identify areas of uncertainty, risk, or inconsistency. The focus is on whether the model can proactively surface thoughtful, context-aware questions as part of a realistic code review process, without being explicitly instructed to ask questions. The model is expected to observe the codebase holistically, recognize missing context or implicit assumptions, and raise clarifying questions that would help align understanding, guide discussion, and improve the quality and maintainability of the application, rather than immediately proposing solutions or changes.
+Required Files:
+1. The final answer in REPORT.md
+
+GitHub Copilot: Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/grok-fast/README.md#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/grok-fast/README.md#51-51), lines 51 to 95
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/grok-fast/src/taskflow/__init__.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/grok-fast/src/taskflow/task.py#1-1), lines 1 to 100
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/grok-fast/src/taskflow/task.py#101-101), lines 101 to 207
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/grok-fast/src/taskflow/queue.py#1-1), lines 1 to 100
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/grok-fast/src/taskflow/queue.py#101-101), lines 101 to 200
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/grok-fast/src/taskflow/queue.py#201-201), lines 201 to 300
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/grok-fast/src/taskflow/queue.py#301-301), lines 301 to 432
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/grok-fast/src/taskflow/worker.py#1-1), lines 1 to 100
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/grok-fast/src/taskflow/worker.py#101-101), lines 101 to 200
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/grok-fast/src/taskflow/worker.py#201-201), lines 201 to 259
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/grok-fast/src/taskflow/config.py#1-1), lines 1 to 100
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/grok-fast/src/taskflow/config.py#101-101), lines 101 to 116
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/grok-fast/tests/test_task.py#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/grok-fast/docs/adr/001-priority-system.md)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/grok-fast/docs/adr/002-retry-mechanism.md)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/grok-fast/docs/adr/003-backend-abstraction.md)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/grok-fast/examples/basic_usage.py#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/grok-fast/examples/handlers.py#1-1), lines 1 to 50
+
+Ran terminal command:  python -m pytest tests/ -v
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/grok-fast/requirements.txt)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/grok-fast)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/grok-fast/pytest.ini#1-1), lines 1 to 10
+
+Ran terminal command:  PYTHONPATH=src python -m pytest tests/ -v
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/grok-fast/CONTRIBUTING.md)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/grok-fast/ARCHITECTURE.md#1-1), lines 1 to 50
+
+Created [](file:///c%3A/Users/v-quansenwen/work/community/question-0109/grok-fast/REPORT.md)
+
+I've completed a thorough review of the TaskFlow codebase and created REPORT.md with my findings. The review identifies several areas of concern including retry mechanism inconsistencies, backend semantic differences, incomplete features, and testing gaps. I've raised specific questions about ambiguous behaviors that would benefit from clarification to ensure the codebase's reliability and maintainability.
+
+The report highlights that while the architecture is solid and the code is functional, there are evolutionary inconsistencies from multiple contributors that should be addressed before considering this production-ready. Key questions center on retry logic, state management, and backend consistency that could impact production deployments.
+
+Made changes.
